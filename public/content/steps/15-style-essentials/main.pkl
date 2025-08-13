@@ -1,0 +1,66 @@
+module foo.bar.StyleExample  // PascalCase for module names
+
+import "pkl:math" as math
+
+// Good: camelCase properties, meaningful names, proper spacing
+appConfig {
+  serviceName = "foo-service" // camelCase (not snake_case or UPPER_CASE)
+  targetEnvironment = "prod"
+  desiredVersion = "3.14.15"
+  
+  // Good: grouped related config, 2-space indentation
+  resourceLimits {
+    maxMemoryBytes = 1_073_741_824 // Pkl supports underscore for numeric readability
+    maxCpuMillicores = 500
+    timeoutSeconds = 30
+  }
+}
+
+// Good: Organized endpoints by purpose, consistent spacing
+endpoints {
+  "/health"
+  "/ready"  
+  "/metrics"
+  
+  "/api/foo"
+  "/api/bar"  
+  "/api/baz"
+}
+
+// Bad example (commented out): poor naming and structure
+// endpoints_MIXED {
+//   "/health"; "/api/foo"; "/ready"     // mixed spacing, no grouping
+//   admin_endpoint = "/admin/config"   // snake_case inconsistency
+// }
+
+// Good: String interpolation over concatenation, <100 char lines
+service {
+  name = appConfig.serviceName
+  image = "apple:\(appConfig.desiredVersion)" // Interpolation (not concatenation)
+  environment = appConfig.targetEnvironment
+  
+  // Good: Line comments for implementation details
+  metadata {
+    maintainer = "alice"
+    team = "platform-team"
+    
+    contacts {
+      slack = "#platform-team" 
+      email = "platform@foo.bar"
+      oncall = "platform-oncall"
+    }
+    
+    description = "Core service providing platform functionality"
+    businessTier = "critical"
+  }
+  
+  // Good: for-generators preserve late binding
+  portMappings {
+    for (i, endpoint in endpoints) {
+      [endpoint] = 8080 + i
+    }
+  }
+  
+  resourceRequests = appConfig.resourceLimits
+  healthCheckPath = endpoints[0]
+}

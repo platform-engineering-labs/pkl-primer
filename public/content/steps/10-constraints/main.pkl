@@ -1,0 +1,25 @@
+hidden baseName: String = "foo-service"
+hidden env: "dev"|"staging"|"prod" = "prod"
+
+// Add constraints for validation
+hidden servicePort: Int(isBetween(1024, 65535)) = 8080 // No privileged ports  
+hidden serviceReplicas: Int(this > 0 && this <= 10) = 3 // Reasonable limits
+hidden serviceName: String(matches(Regex(#"^[a-z][a-z0-9-]*$"#))) = baseName
+hidden contactEmail: String(contains("@")) = "admin@foo.bar" // Valid email required
+
+// Collection constraints
+hidden serviceTags: Listing<String>(length <= 5) = new {
+  "api"
+  "backend" 
+  "microservice"
+}
+
+// Constrained values in practice
+service {
+  name = serviceName
+  port = servicePort
+  environment = env
+  replicas = serviceReplicas
+  email = contactEmail
+  tags = serviceTags
+}

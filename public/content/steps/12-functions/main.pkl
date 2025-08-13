@@ -1,0 +1,41 @@
+hidden serviceName: String = "foo-service"
+hidden version: String = "3.14.15"
+hidden env: String = "prod"
+
+function calculatePort(basePort: Int, offset: Int): Int = basePort + offset
+
+function buildImageTag(name: String, version: String): String = 
+  "apple:\(version)"
+
+function buildUrl(protocol: String, host: String, port: Int): String = 
+  "\(protocol)://\(host):\(port)"
+
+function generatePorts(basePort: Int, count: Int): Listing<Int> = new {
+  for (i in IntSeq(0, count - 1)) {
+    calculatePort(basePort, i)
+  }
+}
+
+function calculateMemory(env: String): String = 
+  if (env == "prod") "1Gi" 
+  else if (env == "staging") "512Mi"
+  else "256Mi"
+
+// Use functions to compute configuration values
+service {
+  name = serviceName
+  image = buildImageTag(serviceName, version)
+  
+  httpPort = calculatePort(8000, 80)
+  httpsPort = calculatePort(8000, 443)
+  metricsPort = calculatePort(8000, 90)
+  
+  allPorts = generatePorts(8080, 3)
+  
+  memory = calculateMemory(env)
+  
+  apiUrl = buildUrl("https", "api.foo.bar", httpsPort)
+  healthUrl = buildUrl("http", "localhost", httpPort)
+  
+  description = "Service \(serviceName) v\(version) with \(allPorts.length) ports"
+}

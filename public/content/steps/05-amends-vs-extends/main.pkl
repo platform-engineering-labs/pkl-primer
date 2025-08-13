@@ -1,0 +1,42 @@
+module foo.bar.microservices
+
+import "pkl:math"
+
+// The service from Step 4 becomes our "base template"
+hidden baseService {
+  name = "foo-service"        
+  env = "dev"
+  port = 3000
+  replicas = 2
+  image = "apple:3.14"
+  isEnabled = true
+  errorBudget = 13.37
+  
+  metadata {
+    maintainer = "alice"
+    revision = 42
+    pi = math.pi
+    goldenRatio = 1.618
+  }
+
+  endpoints {
+    "/health"
+    "/ready" 
+    "/metrics"
+    "/favicon.ico"
+  }
+
+  headers {
+    ["X-Service"] = name
+    ["X-Environment"] = env
+    ["X-Powered-By"] = "Pkl"
+  }
+}
+
+// Amending - create production variant
+prodService = (baseService) {
+  env = "prod"                 // Override for production
+  port = 8080                  // Tomcat's legacy lives on
+  replicas = 3                 // Production needs more replicas
+  errorBudget = 99.9           // Production SLA
+}

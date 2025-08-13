@@ -1,0 +1,58 @@
+// Type aliases create meaningful names for complex types
+typealias Environment = "dev"|"staging"|"prod"
+typealias Port = Int(isBetween(1024, 65535))
+typealias ServiceName = String(matches(Regex(#"^[a-z][a-z0-9-]*$"#)))
+typealias Memory = String(matches(Regex(#"^\d+(Mi|Gi)$"#)))
+
+// Classes can be used to define reusable configuration templates
+open class Service {
+  name: ServiceName
+  port: Port
+  environment: Environment = "dev"
+  memory: Memory = "256Mi"
+  replicas: Int = 1
+  
+  // Computed properties
+  image = "apple:3.14.15"
+  url = "https://\(name).foo.bar:\(port)"
+  description = "Service \(name) in \(environment) with \(replicas) replicas"
+}
+
+// Specialized service class with inheritance
+class WebService extends Service {
+  // Web services have different defaults
+  port: Port = 8080
+  memory: Memory = "512Mi"
+  
+  // Additional web-specific properties
+  staticFiles: Boolean = true
+  sslEnabled: Boolean = environment == "prod"
+  
+  // Override computed properties
+  url = if (sslEnabled) 
+          "https://\(name).foo.bar" 
+        else 
+          "http://\(name).foo.bar:\(port)"
+}
+
+// Database service with different characteristics  
+class DatabaseService extends Service {
+  port: Port = 5432
+  memory: Memory = "1Gi"
+  persistent: Boolean = true
+  
+  connectionString = "postgresql://\(name):\(port)/app"
+}
+
+// Create service instances using our classes
+webApp: WebService = new {
+  name = "foo-service"
+  environment = "prod"
+  replicas = 3
+}
+
+database: DatabaseService = new {
+  name = "foo-db"  
+  environment = "prod"
+  memory = "2Gi"
+}

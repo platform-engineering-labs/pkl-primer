@@ -1,0 +1,58 @@
+// Templates: Write once, use many times
+typealias ServiceName = String(matches(Regex(#"^[a-z][a-z0-9-]*$"#)))
+typealias Environment = "dev"|"staging"|"prod"
+typealias Port = Int(isBetween(1024, 65535))
+
+// Create a reusable template
+open class WebServiceTemplate {
+  // Specify required fields that consumers must provide
+  name: ServiceName
+  
+  // Create optional fields with sensible defaults
+  image: String = "apple:3.14.15"
+  environment: Environment = "dev"
+  
+  // Environment-specific defaults
+  port: Port = if (environment == "prod") 8080 else 3000
+  memory: String = if (environment == "prod") "1Gi" else "512Mi"
+  replicas: Int = if (environment == "prod") 3 else 1
+  
+  url = "https://\(name).foo.bar"
+  sslEnabled = environment == "prod" 
+  debugMode = environment == "dev"
+  
+  resources {
+    requests {
+      requestsMemory = memory
+      cpu = if (environment == "prod") "500m" else "100m"
+    }
+    limits {
+      limitsMemory = memory
+      cpu = if (environment == "prod") "1000m" else "200m"
+    }
+  }
+}
+
+// Template usage: Create instances by filling required fields
+devService: WebServiceTemplate = new {
+  name = "foo-service" // Only required field
+  environment = "dev" // Override defaults as needed
+}
+
+prodService: WebServiceTemplate = new {
+  name = "foo-service"
+  environment = "prod"
+  memory = "2Gi"       
+}
+
+// Different service for another team
+analyticsService: WebServiceTemplate = new {
+  name = "analytics-api"
+  environment = "staging"
+  port = 9000
+}
+
+canaryDeployment = (prodService) {
+  replicas = 1
+  image = "apple:3.14.16" 
+}

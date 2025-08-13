@@ -1,0 +1,71 @@
+import "pkl:math" as math
+import "pkl:jsonnet"
+
+dataProcessing {
+  // Leverage math operations for configuration
+  maxMemory = math.max(512, 1024)        // MB - choose larger value
+  minPort = math.min(8080, 3000)         // Choose smaller port
+  cpuCores = math.sqrt(16.0).toInt()     // 4 cores from 16 units
+  
+  // Duration type with units (advanced feature, requires custom render for output)
+  requestTimeout = 30.s
+  cacheExpiry = 5.min
+  
+  // Collection methods from standard library
+  environments = List("dev", "staging", "prod")
+  envCount = environments.length
+  hasProd = environments.contains("prod")
+  prodIndex = environments.indexOf("prod")
+}
+
+// Your final service - now you know Pkl!
+service {
+  name = "foo-service"
+  version = "3.14.15" 
+  environment = "prod"
+  
+  port = dataProcessing.minPort
+  cores = dataProcessing.cpuCores
+  memory = if (environment == "prod") "1Gi" else "512Mi"
+  replicas = math.max(dataProcessing.envCount, 1)
+  maxConnections = math.max(100, 50 * replicas)
+  
+  timeout = dataProcessing.requestTimeout
+  cacheTime = dataProcessing.cacheExpiry
+  
+  completion = "You've mastered Pkl configuration!"
+}
+
+nextSteps {
+  // Package registry
+  pklPantry = "package://pkg.pkl-lang.org/pkl-pantry/"
+  
+  // Essential resources  
+  documentation = "https://pkl-lang.org/main/current/"
+  packageDocs = "https://pkl-lang.org/package-docs/"
+  community = "https://github.com/apple/pkl"
+  
+  // Popular packages to try
+  tryPackages {
+    "pkl.toml@1.0.0 - TOML configuration support"
+    "k8s@1.0.0 - Kubernetes manifest generation"  
+    "pkl.json@1.0.0 - Enhanced JSON handling"
+  }
+  
+  // Integration tools
+  buildTools {
+    "pkl-gradle - Gradle plugin for builds"
+    "pkl-maven - Maven integration"
+    "pkl-intellij - IDE support"
+  }
+}
+
+// Advanced feature: Custom output rendering
+// Durations need custom converters for some output formats
+output {
+  renderer = new jsonnet.Renderer {
+    converters {
+      [Duration] = (it) -> it.value.toString() + it.unit
+    }
+  }
+}

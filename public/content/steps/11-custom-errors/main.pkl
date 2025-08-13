@@ -1,0 +1,39 @@
+hidden serviceName: String = "foo-service"
+hidden servicePort: Int = 8080
+hidden serviceReplicas: Int = 3
+
+// Custom validation functions with clear error messages
+function validateServiceName(name: String): String =
+  if (name.length < 3)
+    throw("Service name too short. Must be at least 3 characters (got '\(name)')")
+  else if (!name.matches(Regex(#"^[a-z][a-z0-9-]*$"#)))
+    throw("Invalid service name '\(name)'. Must start with letter, contain only lowercase letters, numbers, and hyphens")
+  else name
+
+function validatePort(port: Int): Int =
+  if (port < 1024)
+    throw("Port \(port) is privileged. Use ports >= 1024 for applications")
+  else if (port > 65535) 
+    throw("Port \(port) is invalid. Must be <= 65535")
+  else port
+
+function validateReplicas(replicas: Int, env: String): Int =
+  if (replicas < 1)
+    throw("Must have at least 1 replica (got \(replicas))")
+  else if (replicas > 10)
+    throw("Too many replicas (\(replicas)). Maximum is 10 for resource limits")
+  else if (replicas > 5 && env != "prod")
+    throw("High replica count (\(replicas)) only allowed in production")
+  else replicas
+
+// Apply validation - will show helpful errors if constraints fail
+service {
+  name = validateServiceName(serviceName)
+  port = validatePort(servicePort)
+  replicas = validateReplicas(serviceReplicas, "dev")
+  
+  description = if (serviceName.contains("test"))
+    throw("Production services cannot have 'test' in name")
+  else
+    "Service \(serviceName) running on port \(port)"
+}

@@ -1,0 +1,9 @@
+// Welcome to Pkl! Let's start with the basics
+serviceName = "foo-service"
+env = "dev"
+port = 3000  // The sacred development port
+replicas = 2                   
+image = "apple:3.14" // Pi release
+isEnabled = true
+errorBudget = 13.37 // Elite error rate
+maintainer = "alice"

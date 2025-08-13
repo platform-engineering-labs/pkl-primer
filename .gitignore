@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.log
+
+# IDE
+.vscode/
+*.swp
+
+# Mac
+.DS_Store

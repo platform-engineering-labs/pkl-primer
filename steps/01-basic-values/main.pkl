@@ -1,9 +1,0 @@
-serviceName = "api"
-env = "dev"
-port = 8080
-replicas = 2
-image = "example/api:1.0.0"
-isPublic = true
-errorBudgetPercent = 13.37
-
-

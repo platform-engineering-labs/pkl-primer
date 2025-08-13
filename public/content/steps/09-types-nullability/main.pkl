@@ -1,0 +1,43 @@
+// Type annotations help make expectations explicit
+hidden serviceName: String = "foo-service"
+hidden servicePort: UInt16 = 8080 // Predefined type alias for port numbers
+hidden isEnabled: Boolean = true
+hidden errorBudget: Float(isFinite) = 13.37 // Only finite values allowed
+
+// Union types restrict to specific values  
+hidden env: "dev"|"staging"|"prod" = "prod"
+
+// Nullable types can be null implicitly or explicitly  
+hidden description: String? = null
+hidden maxConnections: Int? = 1_000 // Underscore separator for readability
+hidden customDomain: String? // Explicitly nullable, no default                  
+
+// Collection types ensure data integrity
+hidden tags: Listing<String> = new {
+  "api"
+  "backend" 
+  "service"
+}
+
+hidden ports: Mapping<String, Int> = new {
+  ["http"] = 8080
+  ["https"] = 443
+  ["metrics"] = 9090
+}
+
+service {
+  name = serviceName
+  port = servicePort
+  enabled = isEnabled
+  environment = env
+  
+  // Pkl fully supports null-safe operations
+  finalDescription = description ?? "No description provided"
+  url = if (customDomain != null) 
+          "https://\(customDomain)/\(serviceName)"
+        else 
+          "https://api.foo.bar/\(serviceName)"
+  
+  serviceTags = tags
+  networkPorts = ports
+}

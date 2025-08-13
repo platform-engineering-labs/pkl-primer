@@ -1,9 +1,0 @@
-serviceName = "api-service"
-version = "1.0.0"
-
-// Interpolation
-image = "example/\(serviceName):\(version)"
-
-// Custom delimiters to avoid escaping (e.g. Windows path or URL with backslashes)
-baseUrl = #"https://example.com/services"#
-url = #"\#(baseUrl)/\#(serviceName)/v\#(version)"#

@@ -1,0 +1,29 @@
+service {
+  name = "foo-service"         
+  env = "dev"                  
+  port = 3000                  
+  replicas = 2                 
+  image = "apple:3.14"        
+  isEnabled = true             
+  errorBudget = 13.37          
+  
+  metadata {
+    maintainer = "alice"       
+    revision = 42              
+  }
+
+  // Elements create listings
+  endpoints {
+    "/health"                 
+    "/ready"
+    "/metrics"                 
+    "/favicon.ico"            
+  }
+
+  // Entries create mappings  
+  headers {
+    ["X-Service"] = name       
+    ["X-Environment"] = env    
+    ["X-Powered-By"] = "Pkl"
+  }
+}

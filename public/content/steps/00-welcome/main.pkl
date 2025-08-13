@@ -1,0 +1,13 @@
+// Welcome to Pkl! (pronounced "pickle")
+// This is a comment in Pkl.
+
+message = "Hello, Pkl!"
+language = "Pkl"
+version = "0.29.0"
+
+// Basic values
+isAwesome = true
+stepCount = 16
+
+// Simple computation
+welcomeText = "\(message) Welcome to the \(language) tutorial."

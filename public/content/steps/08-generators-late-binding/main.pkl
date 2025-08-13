@@ -1,0 +1,73 @@
+module foo.bar.microservices
+
+import "pkl:math"
+
+hidden version = "3.14.15"
+hidden baseUrl = "https://pkg.foo.bar/services"
+
+prodService {
+  name = "foo-service"
+  env = "prod"
+  
+  port = let (basePort = 8080) 
+    if (env == "prod") basePort 
+    else 3000
+    
+  replicas = if (env == "prod") 3 else 2
+  errorBudget = if (env == "prod") 99.9 else 13.37
+  
+  image = "apple:\(version)"
+  tag = "\(name)-\(env)"
+  isEnabled = true
+  
+  metadata {
+    maintainer = "alice"
+    revision = 42
+    pi = math.pi
+    goldenRatio = 1.618
+    repository = "github.com/foo-org/\(name)"
+    tier = if (env == "prod") "stable" else "experimental"
+  }
+
+  // Generate multiple ports using for loops
+  ports {
+    for (offset in portOffsets) {
+      if (env == "prod") 8080 + offset else 3000 + offset
+    }
+  }
+
+  endpoints {
+    "/health"
+    "/ready"
+    "/metrics"
+    "/favicon.ico"
+    
+    // Generate API endpoints
+    for (path in apiPaths) {
+      "/api/\(path)"
+    }
+  }
+
+  headers {
+    ["X-Service"] = name
+    ["X-Environment"] = env  
+    ["X-Powered-By"] = "Pkl"
+    ["X-Version"] = version
+    
+    // NEW: Generate indexed headers
+    for (i, size in bufferSizes) {
+      ["X-Buffer-\(i)"] = "\(size)KB"
+    }
+    
+    when (env != "prod") {
+      ["X-Debug"] = "true"
+    }
+  }
+}
+
+// Collections defined AFTER use - this is late binding!
+hidden portOffsets { 0; 1; 2 }            
+hidden apiPaths { "users"; "orders"; "products" }
+hidden bufferSizes { 256; 512; 1_024; 2_048 }
+
+serviceUrl = #"\#(baseUrl)/\#(prodService.name)/v\#(version)"#

@@ -1,0 +1,66 @@
+module foo.bar.microservices
+
+import "pkl:math"
+
+version = "3.14.15"
+baseUrl = "https://pkg.foo.bar/services"
+
+// Production service with conditional logic
+prodService = (baseService) {
+  env = "prod"
+  
+  port = let (basePort = 8080) 
+    if (env == "prod") basePort 
+    else 3000
+    
+  replicas = if (env == "prod") 3 else 2
+  errorBudget = if (env == "prod") 99.9 else 13.37
+  
+  tag = "\(name)-\(env)"
+  
+  metadata {
+    tier = if (env == "prod") "stable" else "experimental"
+  }
+  
+  headers {
+    when (env != "prod") {
+      ["X-Debug"] = "true"
+      ["X-Experimental"] = "enabled"
+    }
+  }
+}
+
+hidden baseService {
+  name = "foo-service"        
+  env = "dev"
+  port = 3000
+  replicas = 2
+
+  image = "apple:\(version)"
+  isEnabled = true
+  errorBudget = 13.37
+  
+  metadata {
+    maintainer = "alice"
+    revision = 42
+    pi = math.pi
+    goldenRatio = 1.618
+    repository = "github.com/foo-org/\(name)"
+  }
+
+  endpoints {
+    "/health"
+    "/ready" 
+    "/metrics"
+    "/favicon.ico"
+  }
+
+  headers {
+    ["X-Service"] = name
+    ["X-Environment"] = env
+    ["X-Powered-By"] = "Pkl"
+    ["X-Version"] = version
+  }
+}
+
+serviceUrl = #"\#(baseUrl)/\#(prodService.name)/v\#(version)"#

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Pkl Primer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/tutorial.css" />
+  </head>
+  <body>
+    <div class="tutorial-container">
+      <header class="header">
+        <button class="step-list-toggle" id="stepListToggle">☰</button>
+        <button class="nav-btn" id="prevBtn" disabled>
+          <span class="nav-icon">←</span>
+          <span class="nav-text">Previous</span>
+        </button>
+        <div class="header-center">
+          <a href="#" class="logo">The Pkl Primer</a>
+          <div class="step-progress" id="stepProgress">Step 0 of 16</div>
+        </div>
+        <button class="nav-btn" id="nextBtn">
+          <span class="nav-text">Next</span>
+          <span class="nav-icon">→</span>
+        </button>
+      </header>
+
+      <div class="step-list" id="stepList">
+        <!-- Steps will be populated by JavaScript -->
+      </div>
+
+      <div class="overlay" id="overlay"></div>
+
+      <main class="main-content">
+        <div class="content-panel">
+          <div id="contentArea">
+            <!-- Content will be loaded by JavaScript -->
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="render-controls">
+              <select class="format-select" id="formatSelect">
+                <option value="yaml">YAML</option>
+                <option value="json">JSON</option>
+                <option value="xml">XML</option>
+                <option value="plist">Plist</option>
+                <option value="properties">Properties</option>
+                <option value="textproto">TextProto</option>
+                <option value="jsonnet">Jsonnet</option>
+                <option value="pcf">PCF</option>
+              </select>
+              <button class="render-btn" id="renderBtn">Render</button>
+            </div>
+          </div>
+          <div class="editor-container" id="editorContainer">
+            <!-- CodeMirror editor will be mounted here -->
+          </div>
+          <div class="output-panel" id="outputPanel">
+            <div class="output-header" id="outputHeader">Output</div>
+            <div class="output-content" id="outputContent">
+              Click "Render" to see the output here...
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="footer-attribution">
+        <div class="footer-content">
+          <img class="footer-logo" src="/pel-white-logo.png" alt="Platform Engineering Labs" />
+          <span class="footer-text">Created and maintained by Platform Engineering Labs</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

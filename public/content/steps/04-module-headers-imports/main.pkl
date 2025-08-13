@@ -1,0 +1,35 @@
+module foo.bar.microservices
+
+import "pkl:math"
+
+// Same service from Step 3, now in a module
+service {
+  name = "foo-service"         
+  env = "dev"                  
+  port = 3000                  
+  replicas = 2                 
+  image = "apple:3.14"        
+  isEnabled = true             
+  errorBudget = 13.37          
+  
+  metadata {
+    maintainer = "alice"       
+    revision = 42   
+              
+    pi = math.pi               
+    goldenRatio = 1.618
+  }
+
+  endpoints {
+    "/health"                  
+    "/ready"                   
+    "/metrics"                 
+    "/favicon.ico"             
+  }
+
+  headers {
+    ["X-Service"] = name       
+    ["X-Environment"] = env    
+    ["X-Powered-By"] = "Pkl"   
+  }
+}
