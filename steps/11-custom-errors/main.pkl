@@ -1,0 +1,14 @@
+serviceName = "api-service"
+servicePort = 8080  
+
+// Custom validation with readable errors
+validPort = if (servicePort < 0 || servicePort > 65535) throw("port must be between 0 and 65535 (got \(servicePort))") else true
+validName = if (!serviceName.matches(Regex(#"^[A-Za-z0-9._-]+$"#))) throw("serviceName must be alphanumeric plus . _ - (got \(serviceName))") else true
+
+service {
+  name = serviceName
+  port = servicePort
+  
+  // force checks to be read
+  _checks { validPort; validName }
+}

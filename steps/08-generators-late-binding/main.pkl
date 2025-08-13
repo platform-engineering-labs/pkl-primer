@@ -1,0 +1,44 @@
+env = "dev"
+basePort = 8080
+
+service {
+  name = "api-service"
+
+  // Generate ports from offsets (late bound to basePort/env logic)
+  ports {
+    for (o in portOffsets) {
+      if (env == "prod") basePort + o else basePort + o + 1
+    }
+  }
+
+  // V2 uses an amended source listing (adds another offset)
+  portsV2 {
+    for (o in portOffsetsV2) {
+      if (env == "prod") basePort + o else basePort + o + 1
+    }
+  }
+
+  // Generate headers from paths (unique keys via index)
+  headers {
+    for (i, p in paths) {
+      ["X-Path-\(i)"] = p
+    }
+  }
+}
+
+// Notice listings come after use: This shows forward references and late binding in pkl
+portOffsets {
+  0
+  1
+  2
+}
+
+// Amended listing: adds another offset
+portOffsetsV2 = (portOffsets) {
+  3
+}
+
+paths {
+  "/healthz"
+  "/readyz"
+}

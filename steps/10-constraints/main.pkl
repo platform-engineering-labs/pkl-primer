@@ -1,0 +1,10 @@
+env: "dev"|"prod" = "dev"
+serviceName: String(length >= 3) = "api-service"
+host: String(matches(Regex(#"^[A-Za-z0-9.-]+$"#))) = "example.com"
+port: Int(isBetween(0, 65535)) = 8080
+
+service {
+  name = serviceName
+  url = #"https://\#(host):\#(port)/\#(serviceName)"#
+  tag = "\(serviceName)-\(env)"
+}
