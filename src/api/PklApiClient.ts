@@ -15,7 +15,7 @@
  */
 
 const API_CONFIG = {
-  BASE_URL: 'https://4myj90q2zk.execute-api.us-west-2.amazonaws.com/prod',
+  BASE_URL: 'https://42en865376.execute-api.us-west-2.amazonaws.com/prod',
   ENDPOINTS: {
     EVAL: '/eval',
   },

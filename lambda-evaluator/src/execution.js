@@ -22,8 +22,19 @@ async function runPklWithStdin(code, format) {
   return new Promise((resolve, reject) => {
     console.log('Spawning pkl process...');
 
-    const pkl = spawn('/usr/local/bin/pkl', ['eval', '-', '--format', format], {
+    const pkl = spawn('/usr/local/bin/pkl', [
+      'eval',
+      '-',
+      '--format', format,
+      '--allowed-modules', '', // No external modules 
+      '--allowed-resources', '', // No external resources 
+      '--no-cache', // no cache (could leak info)
+    ], {
       stdio: ['pipe', 'pipe', 'pipe'],
+      env: {
+        PATH: '/usr/local/bin:/usr/bin:/bin',
+        LANG: 'en_US.UTF-8',
+      },
     });
 
     let stdout = '';
