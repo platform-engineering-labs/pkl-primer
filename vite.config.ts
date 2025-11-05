@@ -27,6 +27,9 @@ export default defineConfig({
       '@': resolve(__dirname, 'src'),
     },
   },
+  optimizeDeps: {
+    include: [],
+  },
   server: {
     port: 3000,
   },
