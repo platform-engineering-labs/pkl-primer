@@ -36,14 +36,6 @@ function validatePklCode(code) {
     { pattern: /\bread\s*\(/, reason: 'Read operations not allowed' },
     { pattern: /\bread\*\s*\(/, reason: 'Glob read operations not allowed' },
     { pattern: /\bread\?\s*\(/, reason: 'Optional read operations not allowed' },
-    
-    // Resource access patterns
-    { pattern: /\benv\s*:/, reason: 'Environment variable access not allowed' },
-    { pattern: /\bprop\s*:/, reason: 'System property access not allowed' },
-    { pattern: /\bfile\s*:/, reason: 'File access not allowed' },
-    { pattern: /\bhttp\s*:/, reason: 'HTTP access not allowed' },
-    { pattern: /\bhttps\s*:/, reason: 'HTTPS access not allowed' },
-    { pattern: /\bpackage\s*:/, reason: 'Package access not allowed' },
   ];
 
   for (const { pattern, reason } of dangerousPatterns) {
