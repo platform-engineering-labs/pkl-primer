@@ -6,13 +6,14 @@ typealias Memory = String(matches(Regex(#"^\d+(Mi|Gi)$"#)))
 
 // Classes can be used to define reusable configuration templates
 open class Service {
+  // Required inputs (no defaults to avoid amending gotchas)
   name: ServiceName
   port: Port
-  environment: Environment = "dev"
-  memory: Memory = "256Mi"
-  replicas: Int = 1
+  environment: Environment
   
-  // Computed properties
+  // Computed properties (defaults are fine here!)
+  memory: Memory = if (environment == "prod") "512Mi" else "256Mi"
+  replicas: Int = if (environment == "prod") 3 else 1
   image = "apple:3.14.15"
   url = "https://\(name).foo.bar:\(port)"
   description = "Service \(name) in \(environment) with \(replicas) replicas"
@@ -20,15 +21,15 @@ open class Service {
 
 // Specialized service class with inheritance
 class WebService extends Service {
-  // Web services have different defaults
-  port: Port = 8080
-  memory: Memory = "512Mi"
+  // Override computed properties with web-specific logic
+  port: Port = if (environment == "prod") 8080 else 3000
+  memory: Memory = if (environment == "prod") "1Gi" else "512Mi"
   
   // Additional web-specific properties
   staticFiles: Boolean = true
   sslEnabled: Boolean = environment == "prod"
   
-  // Override computed properties
+  // Override URL computation
   url = if (sslEnabled) 
           "https://\(name).foo.bar" 
         else 
@@ -37,6 +38,7 @@ class WebService extends Service {
 
 // Database service with different characteristics  
 class DatabaseService extends Service {
+  // Databases have specific defaults
   port: Port = 5432
   memory: Memory = "1Gi"
   persistent: Boolean = true
@@ -44,15 +46,17 @@ class DatabaseService extends Service {
   connectionString = "postgresql://\(name):\(port)/app"
 }
 
-// Create service instances using our classes
+// Create service instances - provide required inputs
 webApp: WebService = new {
   name = "foo-service"
+  port = 8080
   environment = "prod"
-  replicas = 3
+  replicas = 3 // Override computed default
 }
 
 database: DatabaseService = new {
-  name = "foo-db"  
+  name = "foo-db"
+  port = 5432
   environment = "prod"
-  memory = "2Gi"
+  memory = "2Gi" // Override computed default
 }

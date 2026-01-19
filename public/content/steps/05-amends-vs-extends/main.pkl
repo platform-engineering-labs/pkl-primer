@@ -2,7 +2,11 @@ module foo.bar.microservices
 
 import "pkl:math"
 
-// The service from Step 4 becomes our "base template"
+// Real Pkl projects usually split this into multiple files
+// (base.pkl, prod.pkl, dev.pkl) using module-level 'amends'.
+// This single-file version uses inline amending instead.
+
+// Base service template
 hidden baseService {
   name = "foo-service"        
   env = "dev"
@@ -33,10 +37,10 @@ hidden baseService {
   }
 }
 
-// Amending - create production variant
+// Inline amending (good for demos, but see note above!)
 prodService = (baseService) {
   env = "prod"                 // Override for production
   port = 8080                  // Tomcat's legacy lives on
-  replicas = 3                 // Production needs more replicas
-  errorBudget = 99.9           // Production SLA
+  replicas = 3                 // More replicas for prod load
+  errorBudget = 99.9           // Production SLA - no more elite errors
 }

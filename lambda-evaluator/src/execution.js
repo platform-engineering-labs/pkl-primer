@@ -29,6 +29,7 @@ async function runPklWithStdin(code, format) {
       '--allowed-modules', '', // No external modules 
       '--allowed-resources', '', // No external resources 
       '--no-cache', // no cache (could leak info)
+      '--no-project', // no project settings (prevents env var access)
     ], {
       stdio: ['pipe', 'pipe', 'pipe'],
       env: {

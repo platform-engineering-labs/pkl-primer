@@ -5,14 +5,15 @@ typealias Port = Int(isBetween(1024, 65535))
 
 // Create a reusable template
 open class WebServiceTemplate {
-  // Specify required fields that consumers must provide
+  // Required fields - consumers must provide these
   name: ServiceName
+  environment: Environment
   
-  // Create optional fields with sensible defaults
-  image: String = "apple:3.14.15"
-  environment: Environment = "dev"
+  // Optional input - no default means explicitly nullable
+  customImage: String?
   
-  // Environment-specific defaults
+  // Computed properties (not inputs, so defaults are fine!)
+  image: String = customImage ?? "apple:3.14.15"
   port: Port = if (environment == "prod") 8080 else 3000
   memory: String = if (environment == "prod") "1Gi" else "512Mi"
   replicas: Int = if (environment == "prod") 3 else 1
@@ -33,26 +34,27 @@ open class WebServiceTemplate {
   }
 }
 
-// Template usage: Create instances by filling required fields
+// Template usage: Provide required fields, everything else computed
 devService: WebServiceTemplate = new {
-  name = "foo-service" // Only required field
-  environment = "dev" // Override defaults as needed
+  name = "foo-service"
+  environment = "dev"
 }
 
 prodService: WebServiceTemplate = new {
   name = "foo-service"
   environment = "prod"
-  memory = "2Gi"       
 }
 
-// Different service for another team
+// Override computed values when needed
 analyticsService: WebServiceTemplate = new {
   name = "analytics-api"
   environment = "staging"
-  port = 9000
+  port = 9000 // Override the computed default
+  customImage = "analytics:2.0"
 }
 
+// Amending still works - but watch out for collection types!
 canaryDeployment = (prodService) {
   replicas = 1
-  image = "apple:3.14.16" 
+  customImage = "apple:3.14.16"
 }

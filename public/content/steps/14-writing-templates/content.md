@@ -1,9 +1,9 @@
 # Writing Templates
 
-Templates are reusable configuration patterns that others can customize by providing required values.
+Templates are reusable configuration patterns. Provide required inputs, get computed outputs.
 
-The `WebServiceTemplate` class defines a template with required fields like `name` and optional fields with defaults. The `open` keyword allows others to extend the template.
+Key pattern: required inputs (`name`, `environment`) have no defaults. Computed properties (`port`, `memory`) use logic to calculate defaults. This keeps inputs clean and outputs flexible.
 
-Templates enable configuration reuse across teams and projects while maintaining consistency and type safety.
+The `open` keyword allows extending the template.
 
-Try creating new service instances by providing different names and environments, or extend the template with additional fields.
+Try creating new service instances, or experiment with overriding computed properties like `port`.

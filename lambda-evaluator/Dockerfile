@@ -12,7 +12,7 @@ RUN yum update -y && \
         echo "Unsupported architecture: $ARCH" && exit 1; \
     fi && \
     echo "Downloading Pkl for architecture: $PKL_ARCH" && \
-    wget https://github.com/apple/pkl/releases/download/0.29.0/pkl-${PKL_ARCH} \
+    wget https://github.com/apple/pkl/releases/download/0.30.2/pkl-${PKL_ARCH} \
     -O /usr/local/bin/pkl && \
     chmod +x /usr/local/bin/pkl && \
     yum clean all

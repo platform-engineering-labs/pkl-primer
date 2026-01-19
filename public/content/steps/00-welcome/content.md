@@ -39,17 +39,11 @@ Build templates, follow style guides, use standard library
 - **Top Right**: Interactive Pkl code editor
 - **Bottom Right**: Rendered output in your chosen format
 
-**Interactive**:
+**Interactive**: Edit code, click Render, see results instantly
 
-Edit code, click Render, see results instantly
+**Multiple Formats**: YAML, JSON, XML, Properties, and more
 
-**Multiple Formats**:
-
-YAML, JSON, XML, Properties, and more
-
-**Real-time**:
-
-Changes update immediately
+**Single-file focus**: This tutorial uses a single code editor. Real Pkl projects typically span multiple files with imports and module-level templates - we'll note those patterns where relevant.
 
 ## Navigation
 
