@@ -1,9 +1,9 @@
 # Amends vs Extends
 
-Amendment modifies existing configuration by overriding specific values.
+Amendment modifies configuration by overriding specific values.
 
-The code defines a `baseService` then creates `prodService` by amending it. The `(baseService)` syntax takes the base configuration and applies changes - `env = "prod"` overrides the original `"dev"` value.
+The `(baseService) { ... }` syntax creates a new object based on `baseService`, applying your overrides. Change `env` to `"prod"` and it replaces `"dev"` while keeping everything else.
 
-This pattern is perfect for environment-specific configurations where most settings stay the same but a few values change.
+Note: Real Pkl projects typically use separate files with `amends "base.pkl"` at the top, but the concept is the same - start with a base, override what you need.
 
-Try changing the production port to `9000` or adding new properties like `debug = false` to the production service.
+Try changing the production port to `9000` or adding `debug = false` to see amending in action.

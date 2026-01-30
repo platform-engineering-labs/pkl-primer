@@ -1,9 +1,9 @@
 # Classes and Type Aliases
 
-Classes define reusable configuration templates with type safety. Type aliases create readable names for complex types.
+Classes define reusable configuration templates. Type aliases make complex types readable.
 
-The `typealias` declarations make `ServiceName` and `Environment` easier to understand than raw regex patterns or unions. Classes provide structure and default values.
+The `typealias` declarations turn ugly regex patterns into friendly names like `ServiceName`. Classes provide structure, inheritance, and computed properties.
 
-Classes and type aliases improve code readability and maintainability in larger configuration projects.
+The `open` keyword means a class can be extended. `extends` creates specialized versions (like `WebService extends Service`). Required fields have no defaults, computed properties do the logic.
 
-Try creating an instance with missing required fields or invalid values to see how type checking helps catch errors.
+Try creating an instance with missing required fields or invalid values to see type checking in action.
